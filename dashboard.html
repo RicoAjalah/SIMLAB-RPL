@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - SIMLAB RPL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+  <div class="min-h-screen flex">
+    
+    <!-- sidebar desktop -->
+    <aside class="w-64 bg-slate-900 text-slate-300 hidden lg:flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-6 border-b border-slate-800">
+          <a href="dashboard.html" class="text-xl font-bold text-white">
+            SIM<span class="text-indigo-400">LAB</span>-RPL
+          </a>
+          <p class="text-xs text-slate-400 mt-1">Admin &amp; Toolman</p>
+        </div>
+
+        <nav class="p-4 space-y-1 text-sm">
+          <p class="px-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Menu Utama</p>
+          <button onclick="gantiTab('peminjaman', this)" class="tab-btn w-full text-left block px-4 py-2.5 rounded-lg bg-indigo-600 text-white font-medium">
+            Data Peminjaman
+          </button>
+          <button onclick="gantiTab('stok', this)" class="tab-btn w-full text-left block px-4 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white">
+            Kelola Stok Alat
+          </button>
+
+          <div class="pt-4 mt-4 border-t border-slate-800">
+            <p class="px-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Halaman Siswa</p>
+            <a href="index.html" class="block px-4 py-2 rounded-lg hover:bg-slate-800 hover:text-white text-xs">
+              Lihat Beranda Siswa &rarr;
+            </a>
+            <a href="katalog.html" class="block px-4 py-2 rounded-lg hover:bg-slate-800 hover:text-white text-xs">
+              Lihat Katalog Alat &rarr;
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 flex items-center justify-between text-xs">
+        <span class="text-slate-400">Petugas: Admin</span>
+        <a href="login.html" class="text-rose-400 hover:underline">Logout</a>
+      </div>
+    </aside>
+
+    <!-- konten utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- topbar -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <button onclick="document.getElementById('navMobile').classList.toggle('hidden')" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600">
+            &#9776;
+          </button>
+          <h1 class="text-lg font-bold text-slate-800">Panel Inventaris &amp; Peminjaman</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-500 hidden sm:inline">Tahun Ajaran 2026</span>
+          <div class="h-9 w-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
+            AD
+          </div>
+        </div>
+      </header>
+
+      <!-- menu navigasi khusus hp -->
+      <div id="navMobile" class="hidden lg:hidden bg-slate-900 text-slate-200 px-6 py-3 space-y-2 text-sm">
+        <button onclick="gantiTab('peminjaman')" class="block text-indigo-400 font-semibold">Data Peminjaman</button>
+        <button onclick="gantiTab('stok')" class="block">Kelola Stok Alat</button>
+        <a href="index.html" class="block text-slate-400 pt-1 border-t border-slate-800">Lihat Web Siswa</a>
+        <a href="login.html" class="block text-rose-400">Logout</a>
+      </div>
+
+      <main class="p-6 space-y-6">
+        
+        <!-- 4 kartu statistik -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-medium">TOTAL STOK ALAT</p>
+            <p id="statTotalBarang" class="text-2xl font-bold text-slate-900 mt-1">36 Unit</p>
+            <p class="text-xs text-emerald-600 mt-1">Tercatat di inventaris</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-medium">SEDANG DIPINJAM</p>
+            <p id="statDipinjam" class="text-2xl font-bold text-slate-900 mt-1">0 Unit</p>
+            <p class="text-xs text-amber-600 mt-1">Status disetujui</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-medium">MENUNGGU ACC</p>
+            <p id="statPending" class="text-2xl font-bold text-slate-900 mt-1">0 Pengajuan</p>
+            <p class="text-xs text-indigo-600 mt-1">Perlu dicek petugas</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs text-slate-500 font-medium">BARANG RUSAK</p>
+            <p class="text-2xl font-bold text-slate-900 mt-1">2 Unit</p>
+            <p class="text-xs text-rose-600 mt-1">Dalam pengecekan</p>
+          </div>
+        </div>
+
+        <!-- TAB 1: TABEL PEMINJAMAN -->
+        <div id="sectionPeminjaman" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap gap-3 justify-between items-center">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-bold text-slate-800 mr-2">Riwayat Peminjaman</h2>
+              <select id="filterStatus" onchange="renderTabelPeminjaman()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white text-slate-700">
+                <option value="semua">Semua Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Dikembalikan">Dikembalikan</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+            <button onclick="document.getElementById('modalTambah').classList.remove('hidden')"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+              + Tambah Peminjaman
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs uppercase">
+                  <th class="py-3 px-6">Kode</th>
+                  <th class="py-3 px-6">Siswa</th>
+                  <th class="py-3 px-6">Nama Alat</th>
+                  <th class="py-3 px-6">Status</th>
+                  <th class="py-3 px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabelPeminjaman" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: KELOLA STOK ALAT -->
+        <div id="sectionStok" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap gap-3 justify-between items-center">
+            <h2 class="font-bold text-slate-800">Daftar Stok Alat Lab</h2>
+            <button onclick="document.getElementById('modalTambahAlat').classList.remove('hidden')"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+              + Tambah Alat Baru
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs uppercase">
+                  <th class="py-3 px-6">Kode</th>
+                  <th class="py-3 px-6">Nama Alat</th>
+                  <th class="py-3 px-6">Kategori</th>
+                  <th class="py-3 px-6 text-center">Jumlah Stok</th>
+                  <th class="py-3 px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabelAlat" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- modal tambah peminjaman -->
+  <div id="modalTambah" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-lg">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+        <h3 class="font-bold text-slate-900">Catat Peminjaman Baru</h3>
+        <button onclick="document.getElementById('modalTambah').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form onsubmit="simpanPeminjamanBaru(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Nama Siswa &amp; Kelas</label>
+          <input type="text" id="inputSiswaBaru" required placeholder="Masukkan nama siswa & kelas"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Alat yang Dipinjam</label>
+          <input type="text" id="inputAlatBaru" required placeholder="Masukkan nama alat"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="document.getElementById('modalTambah').classList.add('hidden')"
+            class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit"
+            class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal tambah alat baru -->
+  <div id="modalTambahAlat" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-lg">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+        <h3 class="font-bold text-slate-900">Tambah Alat Lab Baru</h3>
+        <button onclick="document.getElementById('modalTambahAlat').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form onsubmit="simpanAlatBaru(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Nama Alat</label>
+          <input type="text" id="namaAlatBaru" required placeholder="Masukkan nama perangkat"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Kategori</label>
+            <select id="kategoriAlatBaru" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              <option value="Laptop">Laptop</option>
+              <option value="Jaringan">Jaringan</option>
+              <option value="IoT">IoT</option>
+              <option value="Presentasi">Presentasi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Stok Awal</label>
+            <input type="number" id="stokAlatBaru" min="1" value="1" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="document.getElementById('modalTambahAlat').classList.add('hidden')"
+            class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit"
+            class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
+            Tambah
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal detail -->
+  <div id="modalDetail" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-lg text-sm">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+        <h3 class="font-bold text-slate-900">Detail Peminjaman</h3>
+        <button onclick="document.getElementById('modalDetail').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="flex justify-between"><span class="text-slate-500">Kode Transaksi:</span><span id="detKode" class="font-mono font-bold"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Peminjam:</span><span id="detSiswa" class="font-semibold"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Alat Praktik:</span><span id="detAlat" class="font-semibold"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Keperluan:</span><span id="detKeperluan"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Status Saat Ini:</span><span id="detStatus" class="font-bold"></span></div>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button onclick="document.getElementById('modalDetail').classList.add('hidden')" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal edit status -->
+  <div id="modalEdit" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-lg text-sm">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+        <h3 class="font-bold text-slate-900">Proses Status Peminjaman</h3>
+        <button onclick="document.getElementById('modalEdit').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+      <div class="space-y-4">
+        <input type="hidden" id="editIndex">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Nama Siswa</label>
+          <input type="text" id="editSiswa" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Tindakan Status</label>
+          <select id="editStatus" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select>
+          <p class="text-[11px] text-slate-500 mt-1">Status yang sudah diproses tidak dapat dikembalikan ke Pending.</p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="document.getElementById('modalEdit').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600">Batal</button>
+        <button onclick="simpanEdit()" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const peminjamanAwal = [
+      { kode: 'PJM-01', siswa: 'Siswa 01 (XII RPL 1)', alat: 'Laptop Lenovo ThinkPad', status: 'Disetujui', keperluan: 'Praktik Mapel' },
+      { kode: 'PJM-02', siswa: 'Siswa 02 (XII RPL 2)', alat: 'Proyektor Epson', status: 'Pending', keperluan: 'Presentasi Kelompok' },
+      { kode: 'PJM-03', siswa: 'Siswa 03 (XI RPL 1)', alat: 'Tang Crimping & LAN Tester', status: 'Dikembalikan', keperluan: 'Praktik Jaringan' },
+      { kode: 'PJM-04', siswa: 'Siswa 04 (XII RPL 1)', alat: 'Kit Arduino Uno', status: 'Ditolak', keperluan: 'Lomba / Ekskul' }
+    ];
+
+    const alatAwal = [
+      { kode: 'ALT-001', nama: 'Laptop Lenovo ThinkPad', kategori: 'Laptop', stok: 6 },
+      { kode: 'ALT-002', nama: 'Proyektor Epson EB-X500', kategori: 'Presentasi', stok: 3 },
+      { kode: 'ALT-003', nama: 'Tang Crimping & LAN Tester', kategori: 'Jaringan', stok: 8 },
+      { kode: 'ALT-004', nama: 'Arduino Uno Starter Kit', kategori: 'IoT', stok: 5 },
+      { kode: 'ALT-005', nama: 'Router Mikrotik RB941', kategori: 'Jaringan', stok: 0 },
+      { kode: 'ALT-006', nama: 'Kabel HDMI 5 Meter', kategori: 'Presentasi', stok: 7 },
+      { kode: 'ALT-007', nama: 'Raspberry Pi 4 Model B', kategori: 'IoT', stok: 4 },
+      { kode: 'ALT-008', nama: 'Switch Hub TP-Link 8 Port', kategori: 'Jaringan', stok: 3 }
+    ];
+
+    let dataPeminjaman = JSON.parse(localStorage.getItem('simlab_peminjaman')) || peminjamanAwal;
+    let dataAlat = JSON.parse(localStorage.getItem('simlab_alat')) || alatAwal;
+
+    function simpanSemua() {
+      localStorage.setItem('simlab_peminjaman', JSON.stringify(dataPeminjaman));
+      localStorage.setItem('simlab_alat', JSON.stringify(dataAlat));
+    }
+
+    function gantiTab(tab, tombol) {
+      document.getElementById('sectionPeminjaman').classList.toggle('hidden', tab !== 'peminjaman');
+      document.getElementById('sectionStok').classList.toggle('hidden', tab !== 'stok');
+      if (tombol) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn w-full text-left block px-4 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white';
+        });
+        tombol.className = 'tab-btn w-full text-left block px-4 py-2.5 rounded-lg bg-indigo-600 text-white font-medium';
+      }
+    }
+
+    function badgeStatus(status) {
+      if (status === 'Disetujui') return '<span class="bg-emerald-100 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-full">Disetujui</span>';
+      if (status === 'Dikembalikan') return '<span class="bg-slate-200 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-full">Dikembalikan</span>';
+      if (status === 'Ditolak') return '<span class="bg-rose-100 text-rose-700 text-xs font-medium px-2.5 py-1 rounded-full">Ditolak</span>';
+      return '<span class="bg-amber-100 text-amber-700 text-xs font-medium px-2.5 py-1 rounded-full">Pending</span>';
+    }
+
+    function renderTabelPeminjaman() {
+      const tbody = document.getElementById('isiTabelPeminjaman');
+      const filter = document.getElementById('filterStatus').value;
+      tbody.innerHTML = '';
+
+      let dipinjam = 0;
+      let pending = 0;
+
+      dataPeminjaman.forEach((item, index) => {
+        if (item.status === 'Disetujui') dipinjam++;
+        if (item.status === 'Pending') pending++;
+        if (filter !== 'semua' && item.status !== filter) return;
+
+        // status final (Ditolak / Dikembalikan) dikunci agar tidak bisa diedit lagi
+        const terkunci = (item.status === 'Ditolak' || item.status === 'Dikembalikan');
+        const tombolEdit = terkunci
+          ? '<span class="text-slate-400">Selesai</span>'
+          : `<button onclick="bukaEdit(${index})" class="text-slate-700 hover:underline font-medium">Edit</button>`;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3.5 px-6 font-mono text-xs text-slate-500">${item.kode}</td>
+          <td class="py-3.5 px-6 font-medium text-slate-900">${item.siswa}</td>
+          <td class="py-3.5 px-6 text-slate-600">${item.alat}</td>
+          <td class="py-3.5 px-6">${badgeStatus(item.status)}</td>
+          <td class="py-3.5 px-6 text-right space-x-2 text-xs">
+            <button onclick="bukaDetail(${index})" class="text-indigo-600 hover:underline font-medium">Detail</button>
+            ${tombolEdit}
+            <button onclick="hapusPeminjaman(${index})" class="text-rose-600 hover:underline font-medium">Hapus</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('statDipinjam').textContent = dipinjam + ' Unit';
+      document.getElementById('statPending').textContent = pending + ' Pengajuan';
+    }
+
+    function renderTabelAlat() {
+      const tbody = document.getElementById('isiTabelAlat');
+      tbody.innerHTML = '';
+      let totalUnit = 0;
+
+      dataAlat.forEach((alat, index) => {
+        totalUnit += alat.stok;
+        const warnaStok = alat.stok === 0 ? 'text-rose-600 font-bold' : 'text-slate-900 font-bold';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3.5 px-6 font-mono text-xs text-slate-500">${alat.kode}</td>
+          <td class="py-3.5 px-6 font-medium text-slate-900">${alat.nama}</td>
+          <td class="py-3.5 px-6 text-slate-600">${alat.kategori}</td>
+          <td class="py-3.5 px-6 text-center">
+            <div class="inline-flex items-center gap-2">
+              <button onclick="ubahStok(${index}, -1)" class="w-6 h-6 rounded border border-slate-300 hover:bg-slate-100 text-xs font-bold">-</button>
+              <span class="w-8 text-center ${warnaStok}">${alat.stok}</span>
+              <button onclick="ubahStok(${index}, 1)" class="w-6 h-6 rounded border border-slate-300 hover:bg-slate-100 text-xs font-bold">+</button>
+            </div>
+          </td>
+          <td class="py-3.5 px-6 text-right text-xs">
+            <button onclick="hapusAlat(${index})" class="text-rose-600 hover:underline font-medium">Hapus</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('statTotalBarang').textContent = totalUnit + ' Unit';
+    }
+
+    function simpanPeminjamanBaru(e) {
+      e.preventDefault();
+      const siswa = document.getElementById('inputSiswaBaru').value.trim();
+      const alat = document.getElementById('inputAlatBaru').value.trim();
+      const kodeBaru = 'PJM-0' + (dataPeminjaman.length + 1);
+
+      dataPeminjaman.unshift({ kode: kodeBaru, siswa: siswa, alat: alat, status: 'Pending', keperluan: 'Input Petugas' });
+      simpanSemua();
+      renderTabelPeminjaman();
+
+      document.getElementById('inputSiswaBaru').value = '';
+      document.getElementById('inputAlatBaru').value = '';
+      document.getElementById('modalTambah').classList.add('hidden');
+    }
+
+    function bukaDetail(index) {
+      const item = dataPeminjaman[index];
+      document.getElementById('detKode').textContent = item.kode;
+      document.getElementById('detSiswa').textContent = item.siswa;
+      document.getElementById('detAlat').textContent = item.alat;
+      document.getElementById('detKeperluan').textContent = item.keperluan || 'Praktik Lab';
+      document.getElementById('detStatus').textContent = item.status;
+      document.getElementById('modalDetail').classList.remove('hidden');
+    }
+
+    function bukaEdit(index) {
+      const item = dataPeminjaman[index];
+      const selectStatus = document.getElementById('editStatus');
+      document.getElementById('editIndex').value = index;
+      document.getElementById('editSiswa').value = item.siswa;
+
+      // atur pilihan status sesuai tahapan agar tidak mundur ke Pending
+      if (item.status === 'Pending') {
+        selectStatus.innerHTML = `
+          <option value="Pending">Pending</option>
+          <option value="Disetujui">Disetujui</option>
+          <option value="Ditolak">Ditolak</option>
+        `;
+      } else if (item.status === 'Disetujui') {
+        selectStatus.innerHTML = `
+          <option value="Disetujui">Disetujui</option>
+          <option value="Dikembalikan">Dikembalikan</option>
+        `;
+      }
+
+      document.getElementById('modalEdit').classList.remove('hidden');
+    }
+
+    function simpanEdit() {
+      const idx = document.getElementById('editIndex').value;
+      dataPeminjaman[idx].siswa = document.getElementById('editSiswa').value.trim();
+      dataPeminjaman[idx].status = document.getElementById('editStatus').value;
+      simpanSemua();
+      renderTabelPeminjaman();
+      document.getElementById('modalEdit').classList.add('hidden');
+    }
+
+    function hapusPeminjaman(index) {
+      if (confirm('Hapus data peminjaman ' + dataPeminjaman[index].kode + '?')) {
+        dataPeminjaman.splice(index, 1);
+        simpanSemua();
+        renderTabelPeminjaman();
+      }
+    }
+
+    function ubahStok(index, selisih) {
+      const hasil = dataAlat[index].stok + selisih;
+      if (hasil < 0) return;
+      dataAlat[index].stok = hasil;
+      simpanSemua();
+      renderTabelAlat();
+    }
+
+    function simpanAlatBaru(e) {
+      e.preventDefault();
+      const nama = document.getElementById('namaAlatBaru').value.trim();
+      const kategori = document.getElementById('kategoriAlatBaru').value;
+      const stok = parseInt(document.getElementById('stokAlatBaru').value) || 1;
+      const kode = 'ALT-00' + (dataAlat.length + 1);
+
+      dataAlat.push({ kode: kode, nama: nama, kategori: kategori, stok: stok });
+      simpanSemua();
+      renderTabelAlat();
+
+      document.getElementById('namaAlatBaru').value = '';
+      document.getElementById('modalTambahAlat').classList.add('hidden');
+    }
+
+    function hapusAlat(index) {
+      if (confirm('Hapus alat ' + dataAlat[index].nama + ' dari daftar?')) {
+        dataAlat.splice(index, 1);
+        simpanSemua();
+        renderTabelAlat();
+      }
+    }
+
+    renderTabelPeminjaman();
+    renderTabelAlat();
+  </script>
+
+</body>
+</html>

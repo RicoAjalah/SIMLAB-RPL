@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Peminjaman - SIMLAB RPL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- navbar -->
+  <nav class="sticky top-0 z-50 bg-slate-900 text-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="font-bold text-xl tracking-wide">
+        SIM<span class="text-indigo-400">LAB</span>-RPL
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-indigo-400 transition">Beranda</a>
+        <a href="katalog.html" class="hover:text-indigo-400 transition">Katalog Alat</a>
+        <a href="form-aksi.html" class="text-indigo-400">Pinjam Alat</a>
+        <a href="login.html" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-white font-semibold transition">
+          Login Admin
+        </a>
+      </div>
+
+      <button onclick="document.getElementById('menuMobile').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg hover:bg-slate-800">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="menuMobile" class="hidden md:hidden bg-slate-800 px-6 py-4 space-y-3 text-sm">
+      <a href="index.html" class="block hover:text-indigo-400">Beranda</a>
+      <a href="katalog.html" class="block hover:text-indigo-400">Katalog Alat</a>
+      <a href="form-aksi.html" class="block text-indigo-400 font-medium">Pinjam Alat</a>
+      <a href="login.html" class="block bg-indigo-600 text-center py-2 rounded-lg font-semibold">Login Admin</a>
+    </div>
+  </nav>
+
+  <!-- konten utama 2 kolom -->
+  <main class="max-w-6xl mx-auto px-6 py-10 w-full flex-1">
+    
+    <div class="mb-6">
+      <a href="katalog.html" class="text-xs font-medium text-indigo-600 hover:underline">&larr; Kembali ke Katalog Alat</a>
+      <h1 class="text-2xl font-bold text-slate-900 mt-1">Formulir Peminjaman Alat Lab</h1>
+      <p class="text-sm text-slate-500">Lengkapi data di bawah ini untuk mengajukan peminjaman perangkat.</p>
+    </div>
+
+    <!-- notifikasi sukses setelah submit -->
+    <div id="notifSukses" class="hidden mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-4 rounded-xl text-sm flex flex-wrap gap-3 justify-between items-center">
+      <div>
+        <p class="font-bold">Pengajuan peminjaman berhasil dikirim! (Kode: <span id="kodeBaru"></span>)</p>
+        <p class="text-xs mt-0.5">Data pengajuanmu sudah masuk ke antrean admin lab.</p>
+      </div>
+      <a href="dashboard.html" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">
+        Lihat di Dashboard Admin &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      
+      <!-- kolom kiri: form isian -->
+      <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
+        <form id="formPinjam" onsubmit="kirimPengajuan(event)" class="space-y-5 text-sm">
+          
+          <div>
+            <label for="nama" class="block font-medium text-slate-700 mb-1">Nama Lengkap Siswa</label>
+            <input type="text" id="nama" oninput="validasiNama()" placeholder="Masukkan nama lengkapmu" required
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            <p id="infoNama" class="hidden text-xs text-emerald-600 mt-1">Format nama valid.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nis" class="block font-medium text-slate-700 mb-1">NIS</label>
+              <input type="text" id="nis" placeholder="Contoh: 232410045" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+
+            <div>
+              <label for="kelas" class="block font-medium text-slate-700 mb-1">Kelas</label>
+              <select id="kelas" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="XII RPL 1">XII RPL 1</option>
+                <option value="XII RPL 2">XII RPL 2</option>
+                <option value="XI RPL 1">XI RPL 1</option>
+                <option value="XI RPL 2">XI RPL 2</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label for="alat" class="block font-medium text-slate-700 mb-1">Pilih Alat Praktik</label>
+              <select id="alat" onchange="updateRingkasan()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="ALT-001">ALT-001 - Laptop Lenovo ThinkPad</option>
+                <option value="ALT-002">ALT-002 - Proyektor Epson EB-X500</option>
+                <option value="ALT-003">ALT-003 - Tang Crimping &amp; LAN Tester</option>
+                <option value="ALT-004">ALT-004 - Arduino Uno Starter Kit</option>
+                <option value="ALT-006">ALT-006 - Kabel HDMI 5 Meter</option>
+                <option value="ALT-007">ALT-007 - Raspberry Pi 4 Model B</option>
+                <option value="ALT-008">ALT-008 - Switch Hub TP-Link 8 Port</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="jumlah" class="block font-medium text-slate-700 mb-1">Jumlah Unit</label>
+              <input type="number" id="jumlah" value="1" oninput="validasiJumlah()" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <p id="errorJumlah" class="hidden text-[11px] text-rose-600 mt-1">Maksimal 2 unit per siswa.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="tglPinjam" class="block font-medium text-slate-700 mb-1">Tanggal Pinjam</label>
+              <input type="date" id="tglPinjam" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+
+            <div>
+              <label for="tglKembali" class="block font-medium text-slate-700 mb-1">Rencana Kembali</label>
+              <input type="date" id="tglKembali" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <!-- radio button keperluan -->
+          <div>
+            <span class="block font-medium text-slate-700 mb-2">Keperluan Peminjaman</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+                <input type="radio" name="keperluan" value="Praktik Mapel" checked class="text-indigo-600 focus:ring-indigo-600">
+                <span class="text-xs font-medium text-slate-800">Praktik Mapel</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+                <input type="radio" name="keperluan" value="Persiapan UKK" class="text-indigo-600 focus:ring-indigo-600">
+                <span class="text-xs font-medium text-slate-800">Persiapan UKK</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+                <input type="radio" name="keperluan" value="Lomba / Ekskul" class="text-indigo-600 focus:ring-indigo-600">
+                <span class="text-xs font-medium text-slate-800">Lomba / Ekskul</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- checkbox persetujuan -->
+          <div class="pt-1">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-600">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                Saya bertanggung jawab penuh atas alat yang dipinjam dan bersedia mengganti jika terjadi kerusakan akibat kelalaian.
+              </span>
+            </label>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition">
+              Kirim Pengajuan
+            </button>
+            <a href="katalog.html" class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 font-medium">
+              Batal
+            </a>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- kolom kanan: ringkasan transaksi -->
+      <aside class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="font-bold text-slate-900 border-b border-slate-200 pb-3">Ringkasan Peminjaman</h2>
+        
+        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-2.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Kode Barang</span>
+            <span id="ringkasKode" class="font-mono font-semibold text-slate-800">ALT-001</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Nama Perangkat</span>
+            <span id="ringkasNama" class="font-semibold text-slate-800 text-right">Laptop Lenovo ThinkPad</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Kondisi</span>
+            <span class="text-emerald-600 font-semibold">Baik / Lengkap</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Lokasi Ambil</span>
+            <span id="ringkasLokasi" class="text-slate-800">Ruang Toolman Lab 1</span>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-600 space-y-2 pt-1">
+          <p class="font-semibold text-slate-800">Aturan Singkat Lab:</p>
+          <ul class="list-disc pl-4 space-y-1 text-slate-500">
+            <li>Wajib meninggalkan kartu pelajar saat pengambilan barang.</li>
+            <li>Pengembalian maksimal pukul 15.30 WIB di hari yang sama (kecuali izin khusus UKK).</li>
+            <li>Cek kelengkapan charger/kabel sebelum meninggalkan ruang toolman.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="bg-slate-900 text-slate-400 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <span class="font-bold text-lg text-white">SIM<span class="text-indigo-400">LAB</span>-RPL</span>
+        <p class="text-xs mt-2 leading-relaxed">
+          Aplikasi pengelolaan inventaris dan peminjaman alat praktik siswa jurusan Rekayasa Perangkat Lunak.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-3">Menu Navigasi</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="index.html" class="hover:text-white">Beranda</a></li>
+          <li><a href="katalog.html" class="hover:text-white">Katalog Alat Praktik</a></li>
+          <li><a href="form-aksi.html" class="hover:text-white">Formulir Peminjaman</a></li>
+          <li><a href="login.html" class="hover:text-white">Login Admin / Toolman</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-3">Jam Layanan Lab</h4>
+        <p class="text-xs">Senin - Jumat: 07.00 - 15.30 WIB</p>
+        <p class="text-xs mt-1">Gedung Praktik RPL Lantai 2</p>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+      &copy; 2026 SIMLAB-RPL. Proyek UI Web Kelas XII RPL.
+    </div>
+  </footer>
+
+  <script>
+    const daftarAlat = {
+      'ALT-001': { nama: 'Laptop Lenovo ThinkPad', lokasi: 'Lemari A - Lab 1' },
+      'ALT-002': { nama: 'Proyektor Epson EB-X500', lokasi: 'Ruang Toolman' },
+      'ALT-003': { nama: 'Tang Crimping & LAN Tester', lokasi: 'Rak Jaringan Lab 2' },
+      'ALT-004': { nama: 'Arduino Uno Starter Kit', lokasi: 'Lemari IoT Lab 1' },
+      'ALT-006': { nama: 'Kabel HDMI 5 Meter', lokasi: 'Ruang Toolman' },
+      'ALT-007': { nama: 'Raspberry Pi 4 Model B', lokasi: 'Lemari IoT Lab 1' },
+      'ALT-008': { nama: 'Switch Hub TP-Link 8 Port', lokasi: 'Rak Jaringan Lab 2' }
+    };
+
+    // baca parameter ?alat=... dari katalog
+    const paramUrl = new URLSearchParams(window.location.search);
+    const kodeDariKatalog = paramUrl.get('alat');
+    if (kodeDariKatalog && daftarAlat[kodeDariKatalog]) {
+      document.getElementById('alat').value = kodeDariKatalog;
+    }
+
+    function updateRingkasan() {
+      const kode = document.getElementById('alat').value;
+      const detail = daftarAlat[kode];
+      if (detail) {
+        document.getElementById('ringkasKode').textContent = kode;
+        document.getElementById('ringkasNama').textContent = detail.nama;
+        document.getElementById('ringkasLokasi').textContent = detail.lokasi;
+      }
+    }
+
+    function validasiNama() {
+      const input = document.getElementById('nama');
+      const info = document.getElementById('infoNama');
+      if (input.value.trim().length >= 3) {
+        input.className = 'w-full px-3.5 py-2.5 border border-emerald-500 bg-emerald-50/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500';
+        info.classList.remove('hidden');
+      } else {
+        input.className = 'w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600';
+        info.classList.add('hidden');
+      }
+    }
+
+    function validasiJumlah() {
+      const input = document.getElementById('jumlah');
+      const err = document.getElementById('errorJumlah');
+      const val = parseInt(input.value);
+      if (val > 2 || val < 1 || isNaN(val)) {
+        input.className = 'w-full px-3.5 py-2.5 border border-rose-500 bg-rose-50/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500';
+        err.classList.remove('hidden');
+        return false;
+      } else {
+        input.className = 'w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600';
+        err.classList.add('hidden');
+        return true;
+      }
+    }
+
+    function kirimPengajuan(e) {
+      e.preventDefault();
+      if (!validasiJumlah()) {
+        document.getElementById('jumlah').focus();
+        return;
+      }
+
+      const nama = document.getElementById('nama').value.trim();
+      const kelas = document.getElementById('kelas').value;
+      const kodeAlat = document.getElementById('alat').value;
+      const namaAlat = daftarAlat[kodeAlat].nama;
+      const tglPinjam = document.getElementById('tglPinjam').value;
+      const keperluan = document.querySelector('input[name="keperluan"]:checked').value;
+
+      // simpan ke localStorage supaya muncul di dashboard admin
+      let dataLama = [];
+      try {
+        dataLama = JSON.parse(localStorage.getItem('simlab_peminjaman')) || [];
+      } catch (err) {}
+
+      const kodeTransaksi = 'PJM-0' + (dataLama.length + 7);
+      dataLama.unshift({
+        kode: kodeTransaksi,
+        siswa: nama + ' (' + kelas + ')',
+        alat: namaAlat,
+        status: 'Pending',
+        tanggal: tglPinjam,
+        keperluan: keperluan
+      });
+
+      try {
+        localStorage.setItem('simlab_peminjaman', JSON.stringify(dataLama));
+      } catch (err) {}
+
+      document.getElementById('kodeBaru').textContent = kodeTransaksi;
+      document.getElementById('notifSukses').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    updateRingkasan();
+  </script>
+
+</body>
+</html>
