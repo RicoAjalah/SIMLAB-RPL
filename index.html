@@ -8,24 +8,21 @@
 </head>
 <body class="bg-slate-100 text-slate-800 flex flex-col min-h-screen">
 
-  <!-- navbar -->
   <nav class="sticky top-0 z-50 bg-slate-900 text-white shadow-sm">
     <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="index.html" class="font-bold text-xl tracking-wide">
-        SIM<span class="text-indigo-400">LAB</span>-RPL
+        SIM<span class="text-blue-400">LAB</span>-RPL
       </a>
 
-      <!-- menu desktop -->
       <div class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="index.html" class="text-indigo-400">Beranda</a>
-        <a href="katalog.html" class="hover:text-indigo-400 transition">Katalog Alat</a>
-        <a href="form-aksi.html" class="hover:text-indigo-400 transition">Pinjam Alat</a>
-        <a href="login.html" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-white font-semibold transition">
+        <a href="index.html" class="text-blue-400">Beranda</a>
+        <a href="katalog.html" class="hover:text-blue-400 transition">Katalog Alat</a>
+        <a href="form-aksi.html" class="hover:text-blue-400 transition">Pinjam Alat</a>
+        <a href="login.html" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-white font-semibold transition">
           Login Admin
         </a>
       </div>
 
-      <!-- tombol menu hp -->
       <button onclick="document.getElementById('menuMobile').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg hover:bg-slate-800">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -33,20 +30,18 @@
       </button>
     </div>
 
-    <!-- dropdown menu hp -->
     <div id="menuMobile" class="hidden md:hidden bg-slate-800 px-6 py-4 space-y-3 text-sm">
-      <a href="index.html" class="block text-indigo-400 font-medium">Beranda</a>
-      <a href="katalog.html" class="block hover:text-indigo-400">Katalog Alat</a>
-      <a href="form-aksi.html" class="block hover:text-indigo-400">Pinjam Alat</a>
-      <a href="login.html" class="block bg-indigo-600 text-center py-2 rounded-lg font-semibold">Login Admin</a>
+      <a href="index.html" class="block text-blue-400 font-medium">Beranda</a>
+      <a href="katalog.html" class="block hover:text-blue-400">Katalog Alat</a>
+      <a href="form-aksi.html" class="block hover:text-blue-400">Pinjam Alat</a>
+      <a href="login.html" class="block bg-blue-600 text-center py-2 rounded-lg font-semibold">Login Admin</a>
     </div>
   </nav>
 
-  <!-- hero section -->
   <section class="bg-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
       <div>
-        <span class="inline-block bg-indigo-50 text-indigo-600 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        <span class="inline-block bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full mb-4">
           Sistem Inventaris Jurusan RPL
         </span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">
@@ -56,7 +51,7 @@
           Cek ketersediaan laptop, proyektor, kabel jaringan, sampai perangkat IoT langsung dari HP sebelum masuk jam praktik. Nggak perlu antre catat manual di buku lagi.
         </p>
         <div class="flex flex-wrap gap-3 text-sm font-semibold">
-          <a href="katalog.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg transition">
+          <a href="katalog.html" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg transition">
             Lihat Daftar Alat
           </a>
           <a href="form-aksi.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-5 py-3 rounded-lg transition">
@@ -65,36 +60,39 @@
         </div>
       </div>
 
-      <!-- ilustrasi kartu status lab -->
       <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-md">
-        <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+        <div class="flex justify-between items-center gap-3 border-b border-slate-800 pb-4 mb-4">
           <div>
             <p class="text-xs text-slate-400">Status Ruangan</p>
             <p class="font-bold text-base">Lab Komputer RPL 1 &amp; 2</p>
+            <p id="infoJamLab" class="text-[11px] text-slate-400 mt-0.5">Senin–Jumat, 07.00–15.30 WIB</p>
           </div>
-          <span class="bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
-            Buka Hari Ini
+          <span id="badgeStatusLab" class="bg-slate-800 text-slate-300 text-xs font-semibold px-3 py-1 rounded-full shrink-0">
+            Mengecek...
           </span>
         </div>
         <div class="space-y-3 text-sm">
           <div class="bg-slate-800 p-3.5 rounded-xl flex justify-between items-center">
-            <span class="text-slate-300">Laptop Praktik Cadangan</span>
-            <span class="font-bold text-indigo-400">14 Unit Tersedia</span>
+            <span class="text-slate-300">Laptop Praktik</span>
+            <span id="stokLaptop" class="font-bold text-blue-400">6 Unit Tersedia</span>
           </div>
           <div class="bg-slate-800 p-3.5 rounded-xl flex justify-between items-center">
-            <span class="text-slate-300">Toolkit Jaringan &amp; Crimping</span>
-            <span class="font-bold text-indigo-400">8 Set Tersedia</span>
+            <span class="text-slate-300">Alat Jaringan</span>
+            <span id="stokJaringan" class="font-bold text-blue-400">11 Unit Tersedia</span>
           </div>
           <div class="bg-slate-800 p-3.5 rounded-xl flex justify-between items-center">
             <span class="text-slate-300">Proyektor &amp; Kabel HDMI</span>
-            <span class="font-bold text-indigo-400">5 Unit Tersedia</span>
+            <span id="stokPresentasi" class="font-bold text-blue-400">10 Unit Tersedia</span>
+          </div>
+          <div class="bg-slate-800 p-3.5 rounded-xl flex justify-between items-center">
+            <span class="text-slate-300">Perangkat IoT</span>
+            <span id="stokIoT" class="font-bold text-blue-400">9 Unit Tersedia</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- fitur & statistik singkat -->
   <section class="max-w-6xl mx-auto px-6 py-12 w-full">
     <div class="mb-8">
       <h2 class="text-xl font-bold text-slate-900">Kenapa Pakai SIMLAB-RPL?</h2>
@@ -103,41 +101,35 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <p class="text-2xl font-extrabold text-indigo-600 mb-1">128+</p>
-        <h3 class="font-bold text-slate-900 text-sm mb-1">Total Inventaris</h3>
-        <p class="text-xs text-slate-500">Semua perangkat praktik terdata lengkap beserta kondisi barangnya.</p>
+        <p id="statTotalInventaris" class="text-2xl font-extrabold text-blue-600 mb-1">36</p>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">Total Unit Inventaris</h3>
+        <p class="text-xs text-slate-500">Semua perangkat praktik terdata lengkap beserta jumlah stoknya.</p>
       </div>
 
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <p class="text-2xl font-extrabold text-indigo-600 mb-1">Real-Time</p>
+        <p class="text-2xl font-extrabold text-blue-600 mb-1">Real-Time</p>
         <h3 class="font-bold text-slate-900 text-sm mb-1">Cek Stok Langsung</h3>
-        <p class="text-xs text-slate-500">Bisa lihat alat mana yang lagi dipinjam kelas lain dan mana yang kosong.</p>
+        <p class="text-xs text-slate-500">Perubahan stok dari panel admin otomatis tersinkron ke katalog.</p>
       </div>
 
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <p class="text-2xl font-extrabold text-indigo-600 mb-1">2 Menit</p>
+        <p class="text-2xl font-extrabold text-blue-600 mb-1">2 Menit</p>
         <h3 class="font-bold text-slate-900 text-sm mb-1">Pengajuan Cepat</h3>
         <p class="text-xs text-slate-500">Isi form peminjaman dari HP lalu tinggal ambil barang ke ruang toolman.</p>
       </div>
 
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <p class="text-2xl font-extrabold text-indigo-600 mb-1">100%</p>
+        <p class="text-2xl font-extrabold text-blue-600 mb-1">100%</p>
         <h3 class="font-bold text-slate-900 text-sm mb-1">Riwayat Tercatat</h3>
         <p class="text-xs text-slate-500">Jadwal pengembalian jelas sehingga siswa nggak lupa balikin alat.</p>
       </div>
     </div>
   </section>
 
-  <!-- testimoni -->
-  <section class="max-w-6xl mx-auto px-6 pb-14 w-full">
-    <h2 class="text-xl font-bold text-slate-900 mb-6">Kata Pengguna Lab</h2>
-  </section>
-
-  <!-- footer -->
   <footer class="bg-slate-900 text-slate-400 mt-auto">
     <div class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
       <div>
-        <span class="font-bold text-lg text-white">SIM<span class="text-indigo-400">LAB</span>-RPL</span>
+        <span class="font-bold text-lg text-white">SIM<span class="text-blue-400">LAB</span>-RPL</span>
         <p class="text-xs mt-2 leading-relaxed">
           Aplikasi pengelolaan inventaris dan peminjaman alat praktik siswa jurusan Rekayasa Perangkat Lunak.
         </p>
@@ -160,9 +152,74 @@
       </div>
     </div>
     <div class="border-t border-slate-800 text-center py-4 text-xs text-slate-500">
-      &copy; 2026 SIMLAB-RPL. Proyek UI Web Kelas XII RPL.
+      &copy; 2026 SIMLAB-RPL. Proyek UI Web Jurusan RPL.
     </div>
   </footer>
+
+  <script>
+    const alatAwal = [
+      { kode: 'ALT-001', nama: 'Laptop Lenovo ThinkPad', kategori: 'Laptop', stok: 6, deskripsi: 'Core i5, RAM 8GB, SSD 256GB. Siap untuk coding web & mobile.', lokasi: 'Lemari A - Lab 1' },
+      { kode: 'ALT-002', nama: 'Proyektor Epson EB-X500', kategori: 'Presentasi', stok: 3, deskripsi: 'Termasuk tas, kabel power, dan remote kontrol proyektor.', lokasi: 'Ruang Toolman' },
+      { kode: 'ALT-003', nama: 'Tang Crimping & LAN Tester', kategori: 'Jaringan', stok: 8, deskripsi: '1 set lengkap dengan pengupas kabel UTP untuk praktik RJ45.', lokasi: 'Rak Jaringan Lab 2' },
+      { kode: 'ALT-004', nama: 'Arduino Uno Starter Kit', kategori: 'IoT', stok: 5, deskripsi: 'Board Arduino R3, breadboard, kabel jumper, sensor ultrasonik & LED.', lokasi: 'Lemari IoT Lab 1' },
+      { kode: 'ALT-005', nama: 'Router Mikrotik RB941', kategori: 'Jaringan', stok: 0, deskripsi: 'hAP lite 4 port beserta adaptor bawaan untuk konfigurasi dasar.', lokasi: 'Rak Jaringan Lab 2' },
+      { kode: 'ALT-006', nama: 'Kabel HDMI 5 Meter', kategori: 'Presentasi', stok: 7, deskripsi: 'Kabel braided high-speed untuk koneksi laptop ke TV atau proyektor.', lokasi: 'Ruang Toolman' },
+      { kode: 'ALT-007', nama: 'Raspberry Pi 4 Model B', kategori: 'IoT', stok: 4, deskripsi: 'RAM 4GB lengkap dengan casing kipas, microSD 32GB, dan adaptor USB-C.', lokasi: 'Lemari IoT Lab 1' },
+      { kode: 'ALT-008', nama: 'Switch Hub TP-Link 8 Port', kategori: 'Jaringan', stok: 3, deskripsi: 'Desktop switch 10/100Mbps untuk simulasi jaringan lokal kelompok.', lokasi: 'Rak Jaringan Lab 2' }
+    ];
+
+    function bacaAlat() {
+      try {
+        const raw = localStorage.getItem('simlab_alat');
+        if (raw === null) {
+          localStorage.setItem('simlab_alat', JSON.stringify(alatAwal));
+          return alatAwal.map(item => ({ ...item }));
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : alatAwal.map(item => ({ ...item }));
+      } catch (err) {
+        return alatAwal.map(item => ({ ...item }));
+      }
+    }
+
+    function updateStatusLab() {
+      const sekarang = new Date();
+      const hari = sekarang.getDay();
+      const menit = sekarang.getHours() * 60 + sekarang.getMinutes();
+      const buka = hari >= 1 && hari <= 5 && menit >= 420 && menit < 930;
+
+      const badge = document.getElementById('badgeStatusLab');
+      if (buka) {
+        badge.textContent = 'Buka Sekarang';
+        badge.className = 'bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full shrink-0';
+      } else {
+        badge.textContent = 'Sedang Tutup';
+        badge.className = 'bg-rose-500/20 text-rose-400 text-xs font-semibold px-3 py-1 rounded-full shrink-0';
+      }
+    }
+
+    function updateRingkasanStok() {
+      const dataAlat = bacaAlat();
+      const perKategori = { laptop: 0, jaringan: 0, presentasi: 0, iot: 0 };
+      let total = 0;
+
+      dataAlat.forEach(alat => {
+        const stok = Number(alat.stok) || 0;
+        const kat = String(alat.kategori || '').toLowerCase();
+        total += stok;
+        if (perKategori[kat] !== undefined) perKategori[kat] += stok;
+      });
+
+      document.getElementById('statTotalInventaris').textContent = total;
+      document.getElementById('stokLaptop').textContent = perKategori.laptop + ' Unit Tersedia';
+      document.getElementById('stokJaringan').textContent = perKategori.jaringan + ' Unit Tersedia';
+      document.getElementById('stokPresentasi').textContent = perKategori.presentasi + ' Unit Tersedia';
+      document.getElementById('stokIoT').textContent = perKategori.iot + ' Unit Tersedia';
+    }
+
+    updateStatusLab();
+    updateRingkasanStok();
+  </script>
 
 </body>
 </html>

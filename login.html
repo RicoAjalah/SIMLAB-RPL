@@ -9,19 +9,18 @@
 <body class="bg-slate-100 text-slate-800">
 
   <div class="min-h-screen flex flex-col lg:flex-row">
-    
-    <!-- bagian kiri -->
+
     <div class="lg:w-1/2 bg-slate-900 text-white p-8 lg:p-14 flex flex-col justify-between">
       <div>
         <a href="index.html" class="text-sm text-slate-400 hover:text-white">&larr; Kembali ke Beranda</a>
       </div>
 
       <div class="my-12 lg:my-0 max-w-md">
-        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-slate-800 px-3 py-1 rounded-full">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-400 bg-slate-800 px-3 py-1 rounded-full">
           Jurusan RPL
         </span>
         <h1 class="text-3xl lg:text-4xl font-bold mt-4 mb-3">
-          SIM<span class="text-indigo-400">LAB</span>-RPL
+          SIM<span class="text-blue-400">LAB</span>-RPL
         </h1>
         <p class="text-slate-300 text-sm leading-relaxed">
           Halaman khusus pengurus lab dan toolman untuk mengecek stok barang praktik serta menyetujui peminjaman alat siswa.
@@ -31,18 +30,15 @@
       <p class="text-xs text-slate-500">Lab Komputer RPL &bull; 2026</p>
     </div>
 
-    <!-- form login -->
     <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
       <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-sm border border-slate-200">
         <h2 class="text-2xl font-bold text-slate-900">Masuk Dashboard</h2>
         <p class="text-sm text-slate-500 mt-1 mb-5">Gunakan akun petugas lab untuk melanjutkan.</p>
 
-        <!-- alert salah password -->
         <div id="alertError" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs px-3.5 py-2.5 rounded-lg">
           Username atau password salah! Silakan cek kembali.
         </div>
 
-        <!-- info lupa password -->
         <div id="infoLupa" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3.5 py-2.5 rounded-lg">
           Silakan hubungi Kepala Lab atau Toolman RPL untuk mereset kata sandi akun pengurus.
         </div>
@@ -51,32 +47,31 @@
           <div>
             <label for="user" class="block text-sm font-medium text-slate-700 mb-1">Username</label>
             <input type="text" id="user" placeholder="Masukkan username" required
-              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
           </div>
 
           <div>
             <label for="pass" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
             <input type="password" id="pass" placeholder="Masukkan password" required
-              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
           </div>
 
           <div class="flex items-center justify-between text-xs pt-1">
             <label class="flex items-center gap-2 text-slate-600">
-              <input type="checkbox" class="rounded text-indigo-600">
+              <input type="checkbox" class="rounded text-blue-600 focus:ring-blue-600">
               Ingat saya
             </label>
-            <button type="button" onclick="document.getElementById('infoLupa').classList.toggle('hidden')" class="text-indigo-600 hover:underline">
+            <button type="button" onclick="toggleLupa()" class="text-blue-600 hover:underline">
               Lupa password?
             </button>
           </div>
 
           <button type="submit"
-            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg text-sm transition mt-2">
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg text-sm transition mt-2">
             Masuk
           </button>
         </form>
 
-        <!-- petunjuk akun demo -->
         <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400 text-center">
           Akun demo petugas: <span class="font-mono text-slate-600">admin</span> / <span class="font-mono text-slate-600">12345</span>
         </div>
@@ -86,6 +81,11 @@
   </div>
 
   <script>
+    function toggleLupa() {
+      document.getElementById('alertError').classList.add('hidden');
+      document.getElementById('infoLupa').classList.toggle('hidden');
+    }
+
     function prosesLogin(e) {
       e.preventDefault();
       const user = document.getElementById('user').value.trim();
@@ -94,6 +94,7 @@
       if (user === 'admin' && pass === '12345') {
         window.location.href = 'dashboard.html';
       } else {
+        document.getElementById('infoLupa').classList.add('hidden');
         document.getElementById('alertError').classList.remove('hidden');
       }
     }
